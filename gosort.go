@@ -1,5 +1,5 @@
-// Paul ALberti 260ADB178
-// Resources used: <every AI tool, website and book you used; details in comments where you used them>
+// Paul Alberti 260ADB178
+// Resources used: Claude (Anthropic), conversation link: <colle ici le lien>. Details in comments where used.
 
 package main
 
@@ -12,20 +12,19 @@ import (
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
-	StudentName    = "Name"
-	StudentSurname = "Surname"
-	StudentID      = "StudentID"
+	StudentName    = "Paul"
+	StudentSurname = "Alberti"
+	StudentID      = "260ADB178"
 )
 
 // Do not import "sort" or "slices" in this file. Sorting of chunks is done by
 // SortChunk (in given.go); merging is your own code.
 
 // ChunkCount returns how many chunks n numbers are split into:
-// ceil(sqrt(n)), but never fewer than 4.      
-// i asked to claude : "What the firste step ? write me the skeleton" 
+// ceil(sqrt(n)), but never fewer than 4.
+// i asked to claude : "What the firste step ? write me the skeleton"
 // I write the body                       (grade 4)
 func ChunkCount(n int) int {
-	func ChunkCount(n int) int {
 	k := 1
 	for k*k < n { // on cherche le plus petit k tel que k*k >= n
 		k++
@@ -35,12 +34,11 @@ func ChunkCount(n int) int {
 	}
 	return k
 }
-}
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
 func SplitChunks(nums []int, k int) [][]int {
-		chunks := make([][]int, 0, k)
+	chunks := make([][]int, 0, k)
 	size := len(nums) / k  // taille de base
 	extra := len(nums) % k // nombre de chunks qui ont 1 élément de plus
 	start := 0
@@ -75,7 +73,7 @@ func MergeTwo(a, b []int) []int {
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
 func MergeAll(chunks [][]int) []int {
-result := []int{} // sans chunk, on renvoie une slice vide
+	result := []int{} // sans chunk, on renvoie une slice vide
 	for _, chunk := range chunks {
 		result = MergeTwo(result, chunk) // on fusionne les chunks un par un
 	}
@@ -100,7 +98,7 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
 // nums itself must not change.                                        (grade 9)
 func ConcurrentSort(nums []int) []int {
-copied := make([]int, len(nums))
+	copied := make([]int, len(nums))
 	copy(copied, nums) // copie : sinon trier les sous-slices modifierait nums
 
 	k := ChunkCount(len(copied))
@@ -112,7 +110,7 @@ copied := make([]int, len(nums))
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
 func ParseNumbers(text string) ([]int, error) {
-nums := []int{}
+	nums := []int{}
 	lines := strings.Split(text, "\n")
 	for i, line := range lines {
 		line = strings.TrimSpace(line) // enlève espaces, tabs et \r
